@@ -510,7 +510,7 @@ end
 
 
 """
-	inclusionRadiusOfCluster(coords::Matrix{Float64})
+	getInclusionRadiusOfCluster(coords::Matrix{Float64})
 
 Returns the radius of a sphere that can completely inclose the cluster with a radium from the center of mass of
 	to the most out atom from the centre of mass.

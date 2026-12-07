@@ -35,8 +35,6 @@ getCentreOfCluster(coordinates::Matrix{Float64})
 # Inclusion radius
 
 ```@docs
-
-```
-inclusionRadiusOfCluster(coords::Matrix{Float64})
+getInclusionRadiusOfCluster(coords::Matrix{Float64})
 ```
 
