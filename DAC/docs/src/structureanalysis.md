@@ -11,7 +11,7 @@ Various methods are available to analyse the structure and bonding present in a 
 # Interatomic Distance
 
 ```@docs
-getDistances(coordinates::Matrix{Float64})i
+getDistances(coordinates::Matrix{Float64})
 ```
 
 \
