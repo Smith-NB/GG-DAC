@@ -1419,7 +1419,7 @@ function getCombinedAuClasses127()
 end
 
 """
-	getAtomClasses(nCNA::Vector{Dict{Tuple{UInt8, UInt8, UInt8}, UInt16}}, classes::Vector{Dict{Tuple{UInt8, UInt8, UInt8}, UInt16}}, N::Int64)
+        getAtomClasses(nCNA::normalCNAProfile, classes::normalCNAProfile)
 
 returns a `Vector` of `Int64`s giving the class index of each atom
 """

@@ -384,7 +384,7 @@ getNAtoms(atoms::Cluster) = getNAtoms(atoms.positions)
 	getDistances(coordinates::Matrix{Float64})
 
 Returns the distances between all atoms in each cartesian dimension
-from a Maxtrix of atomic coordinates.
+from a Matrix of atomic coordinates.
 """
 function getXYZDistances(coordinates::Matrix{Float64})
 	natoms = getNAtoms(coordinates)
@@ -415,14 +415,14 @@ end
 """
 	getDistances(coordinates::Matrix{Float64})
 
-Calculated the distance between all atoms from a Maxtrix of atomic coordinates.
+Calculates the distance between all atoms from a Matrix of atomic coordinates.
 Returns a matrix of these distances.
 """
 function getDistances(coordinates::Matrix{Float64})
     natoms = getNAtoms(coordinates)
 
 
-   r = Matrix{Float64}(undef, natoms, natoms)
+    r = Matrix{Float64}(undef, natoms, natoms)
     for i in 1:natoms
         r[i, i] = 0
         for j in i+1:natoms
@@ -441,7 +441,7 @@ end
 """
 	getDistances(Atoms::Cluster)
 
-Calculated the distance between all atoms from a Maxtrix of atomic coordinates.
+Calculated the distance between all atoms from a Matrix of atomic coordinates.
 Returns a matrix of these distances.
 """
 function getDistances(atoms::Cluster)
