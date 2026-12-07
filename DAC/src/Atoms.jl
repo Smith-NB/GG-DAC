@@ -1075,6 +1075,74 @@ function write_xyz(filename::String, positions::Matrix{Float64}, formula::Dict{S
 end
 
 """
+        write_xyz(filename::String, atoms::ClusterCompressed)
+
+Takes a path (should end in ".xyz") to a file to write and saves the 
+given a ClusterCompressed, probably from a clusterVector.jld2 file.
+
+Assumes a LJ nanoparticle, i.e. 'Ne' atoms. Assumes 15 cubic Ang. cell
+
+Example: `write_xyz("GM.xyz", clusterVector.vec[1])`
+
+# Arguments
+
+- `filename::String`: Filename to save to.
+- `atoms::ClusterCompressed`: compressed cluster probably saved to a .jld2 file
+"""
+function write_xyz(filename::String, atoms::ClusterCompressed)
+        cell = 15.
+        element = "Ne"
+        forumula = Dict("$element" => size(atoms.positions)[0])
+        write_xyz(filename, atoms.positions, formula, cell)
+end
+
+"""
+        write_xyz(filename::String, atoms::ClusterCompressed, element::String)
+
+Takes a path (should end in ".xyz") to a file to write and saves the 
+given a ClusterCompressed, probably from a clusterVector.jld2 file.
+
+Assumes 15 cubic Ang. cell
+
+Example: `write_xyz("GM.xyz", clusterVector.vec[1], "Ne")`
+
+# Arguments
+
+- `filename::String`: Filename to save to.
+- `atoms::ClusterCompressed`: compressed cluster probably saved to a .jld2 file.
+- `element::String`: element to save the atoms as.
+"""
+function write_xyz(filename::String, atoms::ClusterCompressed, element::String)
+        cell = 15.
+        formula = Dict("$element" => size(atoms.positions)[0])
+        write_xyz(filename, atoms.positions, formula, cell)
+end
+
+"""
+        write_xyz(filename::String, atoms::ClusterCompressed, element::String)
+
+Takes a path (should end in ".xyz") to a file to write and saves the 
+given a ClusterCompressed, probably from a clusterVector.jld2 file.
+Also tags atoms given a vector of Scherbarchov classes.
+
+Assumes 15 cubic Ang. cell
+
+Example: `write_xyz("GM.xyz", clusterVector.vec[1], "Ne")`
+
+# Arguments
+
+- `filename::String`: Filename to save to.
+- `atoms::ClusterCompressed`: compressed cluster probably saved to a .jld2 file.
+- `element::String`: element to save the atoms as.
+- `tags::Vector{Int64}`: list of atomic classes from Scherbarchov.
+"""
+function write_xyz(filename::String, atoms::ClusterCompressed, element::String, tags::Vector{Int64})
+        cell = 15.
+        formula = Dict("$element" => size(atoms.positions)[0])
+        write_xyz(filename, atoms.positions, formula, cell, tags)
+end
+
+"""
 	formulaDictToString(formula::Dict{String, Int64})
 
 Takes a chemical formula of type `Dict` and converts to a `String`.

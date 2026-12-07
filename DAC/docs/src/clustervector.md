@@ -26,3 +26,13 @@ ClusterCompressed
 ClusterVector
 ClusterVectorWithML
 ```
+
+\ 
+
+# Writing xyz files from `ClusterVector` / `ClusterCompressed`
+
+```@docs
+write_xyz(filename::String, atoms::ClusterCompressed)
+write_xyz(filename::String, atoms::ClusterCompressed, element::String)
+write_xyz(filename::String, atoms::ClusterCompressed, element::String, tags::Vector{Int64})
+```
