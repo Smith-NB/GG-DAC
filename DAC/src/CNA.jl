@@ -641,7 +641,7 @@ end
 
 Returns a `Vector` of `Dict`'s of atom level CNA profiles to define `n` classes,
 where `n` is the number of lines in the input `String` `s`.
-Format example: '421 421 421\n555 555 555' is two classes each consisting of three occurences of
+Format example: '421 421 421\\n555 555 555' is two classes each consisting of three occurences of
 two signatures, (4, 2, 1) and (5, 5, 5), respectively.
 """
 function getClasses(s::String)
