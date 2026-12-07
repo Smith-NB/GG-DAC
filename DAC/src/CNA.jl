@@ -2,12 +2,10 @@
 
 
 """
-	getNeighbourList(atoms::Cluster, rcut::Float64)
+	getNeighbourList(coordinates::Matrix{Float64}, rcut::Float64)
 
-Takes a Cluster type and a rcut value (defining bond distance) and returns a table
-of all bonds in a cluster.
-Return table starts with the number of bonds and then lists the indices of atoms the given
-atom is bonded too. After nbond+1 entries, row is padded with 0's.
+Takes a Matrix of atomic positions and a rcut value (defining bond distance) and returns two values:
+A Vector of the indices of all bonding pairs, `bondlist`, and an adjacency matrix `graphbonds`.
 """
 function getNeighbourList(coordinates::Matrix{Float64}, rcut::Float64)
 	r = getDistances(coordinates)

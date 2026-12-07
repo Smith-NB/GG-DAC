@@ -415,7 +415,8 @@ end
 """
 	getDistances(coordinates::Matrix{Float64})
 
-Returns the distances between all atoms from a Maxtrix of atomic coordinates.
+Calculated the distance between all atoms from a Maxtrix of atomic coordinates.
+Returns a matrix of these distances.
 """
 function getDistances(coordinates::Matrix{Float64})
     natoms = getNAtoms(coordinates)
@@ -440,7 +441,8 @@ end
 """
 	getDistances(Atoms::Cluster)
 
-Returns the distances between all atoms of a Cluster type.
+Calculated the distance between all atoms from a Maxtrix of atomic coordinates.
+Returns a matrix of these distances.
 """
 function getDistances(atoms::Cluster)
 	return atoms.distances
@@ -448,7 +450,7 @@ function getDistances(atoms::Cluster)
 end
 
 """
-	getDistances!(Atoms::Cluster)
+	setDistances!(Atoms::Cluster)
 
 sets the atoms.distances attribute to the distances between all atoms.
 """
@@ -510,7 +512,7 @@ end
 """
 	inclusionRadiusOfCluster(coords::Matrix{Float64})
 
-Returns the radous of a sphere that can completely inclose the cluster with a radium from the center of mass of
+Returns the radius of a sphere that can completely inclose the cluster with a radium from the center of mass of
 	to the most out atom from the centre of mass.
 """
 function getInclusionRadiusOfCluster(coords::Matrix{Float64})

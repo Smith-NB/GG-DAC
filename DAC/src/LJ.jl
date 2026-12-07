@@ -42,7 +42,7 @@ needed in memory based off the number of atoms, `N`.	For reduced units, ``\\epsi
 - `N::Int64`: Number of atoms in `Atoms` object. Used to reserve space in memory.
 """
 function LJ(epsilon::Float64, sigma::Float64, rc::Float64, N::Int64)
-	LJ(epsilon, sigma, rc, zeros(Float64, 3, N), zeros(Float64, N), zeros(Float64, N), zeros(Float64, N), sigma^6, sigma^12)
+	LJ(epsilon, sigma, rc, zeros(Float64, 3, N), zeros(Float64, N), zeros(Float64, N), zeros(Float64, N), sigma^6, 2*sigma^12)
 end
 
 # function calculateForces!(atoms::Cluster, calc::LJ, workSpace::Matrix{Float64})
@@ -190,7 +190,6 @@ function calculateEnergy!(atoms::Cluster, calc::LJ)
  			r2::Float64 = dv1^2 + dv2^2 + dv3^2
 
  			c6::Float64 = (calc.sigma^2 / r2)^3			
-
 			pairwise_energy::Float64 = (4 * calc.epsilon * (c6^2 - c6) - e0) * 0.5
 			atoms.energies[ii] += pairwise_energy
 			atoms.energies[jj] += pairwise_energy

@@ -8,6 +8,7 @@ makedocs(sitename="Divide and Conquer Algorithm",
 			"Manual" => [
 				"cluster.md",
 				"clustervector.md",
+                                "structureanalysis.md",
 				"cna.md",
 				"calculators.md",
 				"optimiser.md",
