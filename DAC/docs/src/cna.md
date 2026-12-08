@@ -32,3 +32,13 @@ getTotalAndNormalCNAProfile(coordinates::Matrix{Float64}, rcut::Float64)
 ```@docs
 getCNASimilarity(x::CNAProfile, y::CNAProfile)
 ```
+
+# Scherbarchov Classification
+
+```@docs
+classifyAtomsSchebarchov(coordinates::Matrix{Float64}, rcut::Float64)
+```
+
+```@docs
+classifyCluster(coordinates::Matrix{Float64}, rcut::Float64)
+```
