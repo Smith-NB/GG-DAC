@@ -413,14 +413,14 @@ function getXYZDistances(atoms::Cluster)
 end
 
 """
-	getDistances(coordinates::Matrix{Float64})
+        getDistances(coordinates::Matrix{Float64}) -> r::Matrix{Float64}
 
 Calculates the distance between all atoms from a Matrix of atomic coordinates.
 Returns a symmetrical matrix of distances of dimensions [natoms, natoms].
 
 # Arguments
 
-`coordinates::Matrix{Float64}: Atomic positions with dims [natoms, 3].
+`coordinates::Matrix{Float64}`: Atomic positions with dims [natoms, 3].
 """
 function getDistances(coordinates::Matrix{Float64})
     natoms = getNAtoms(coordinates)
