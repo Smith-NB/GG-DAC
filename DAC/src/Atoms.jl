@@ -416,7 +416,11 @@ end
 	getDistances(coordinates::Matrix{Float64})
 
 Calculates the distance between all atoms from a Matrix of atomic coordinates.
-Returns a matrix of these distances.
+Returns a symmetrical matrix of distances of dimensions [natoms, natoms].
+
+# Arguments
+
+`coordinates::Matrix{Float64}: Atomic positions with dims [natoms, 3].
 """
 function getDistances(coordinates::Matrix{Float64})
     natoms = getNAtoms(coordinates)
@@ -484,7 +488,7 @@ function getNeighboursList(coordinates::Matrix{Float64}, maxBondingDistance::Num
 	N = getNAtoms(coordinates)
 	neighbourList = [Int64[] for x in 1:N]
 	r = getDistances(coordinates)
-
+        
 	for i in 1:N-1
 		for j in i+1:N
 			if r[j, i] < maxBondingDistance

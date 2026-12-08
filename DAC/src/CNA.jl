@@ -2,10 +2,17 @@
 
 
 """
-	getNeighbourList(coordinates::Matrix{Float64}, rcut::Float64)
+        getNeighbourList(coordinates::Matrix{Float64}, rcut::Float64) -> (bondlist::Vector{Tuple{Int, Int}}, graphbonds::BitMatrix)
 
 Takes a Matrix of atomic positions and a rcut value (defining bond distance) and returns two values:
 A Vector of the indices of all bonding pairs, `bondlist`, and an adjacency matrix `graphbonds`.
+
+
+
+# Arguments 
+
+`coordinates::Matrix{Float64}`: Atomic positions of dimensions [natoms, 3]
+`rcut::Float64`: bonding distance cutoff.
 """
 function getNeighbourList(coordinates::Matrix{Float64}, rcut::Float64)
 	r = getDistances(coordinates)
